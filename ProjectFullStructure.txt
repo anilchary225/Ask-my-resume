@@ -1,0 +1,315 @@
+AskMyResume/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── app.py
+│   ├── routes/
+│   ├── services/
+|   |   ├──
+│   ├── rag/
+|   |   ├── embeddingd.py
+|   │   ├── loader.py
+|   │   ├── splitter.py
+|   │   ├── 
+│   ├── models/
+│   ├── vector_db/
+│   ├── uploads/
+│   ├── resume/
+│   │     └── resume.pdf
+│   ├── requirements.txt
+│   └── .env
+│
+├── README.md
+├── .gitignore
+└── LICENSE
+
+
+* frontend/ → React
+* backend/ → FastAPI + LangChain + RAG
+* backend/venv/ → Python virtual environment
+* backend/.env → API keys and configuration
+
+-------------------------------------------------------------------------------------------
+
+backend
+
+backend/
+
+app.py
+
+routes/
+    chat.py
+
+services/
+    llm.py
+
+rag/
+    loader.py
+    splitter.py
+    embeddings.py
+    retriever.py
+
+models/
+    request.py
+
+vector_db/
+    chroma_db.py
+
+-------------------------------------------------------------------------------------------
+
+
+RAG
+
+Resume PDF
+      │
+      ▼
+PyPDFLoader
+      │
+      ▼
+Text Splitter
+      │
+      ▼
+Embeddings
+      │
+      ▼
+ChromaDB
+      │
+      ▼
+Retriever
+      │
+      ▼
+LLM
+      │
+      ▼
+Answer
+
+-------------------------------------------------------------------------------------------
+
+
+frontend
+
+src/
+
+components/
+
+ChatWindow.jsx
+
+ChatInput.jsx
+
+ChatBubble.jsx
+
+Navbar.jsx
+
+Loading.jsx
+
+pages/
+
+Home.jsx
+
+App.jsx
+
+-------------------------------------------------------------------------------------------
+
+ui
+
++------------------------------------------------+
+
+                AskMyResume
+
+      Ask anything about my resume
+
+--------------------------------------------------
+
+👤 Tell me about yourself.
+
+🤖 I am Anil Chary...
+
+--------------------------------------------------
+
+👤 What are your skills?
+
+🤖 Python
+   React
+   FastAPI
+   Machine Learning
+   SQL
+
+--------------------------------------------------
+
+Type your question...
+
+[Send]
+
++------------------------------------------------+
+
+backend API
+
+POST
+
+/chat
+
+Request
+
+{
+    "question":"What are your skills?"
+}
+
+response
+
+{
+    "answer":"Python, React, FastAPI..."
+}
+
+-------------------------------------------------------------------------------------------
+
+prompt
+
+You are AskMyResume.
+
+You answer ONLY from the resume context.
+
+If the answer is present in the resume,
+answer politely.
+
+If the answer is not present,
+say
+
+"I couldn't find that information in the resume."
+
+Never make up information.
+
+Always answer in a professional tone.
+
+-------------------------------------------------------------------------------------------
+
+packages
+
+FastAPI
+
+LangChain
+
+ChromaDB
+
+Sentence Transformers
+
+Groq
+
+Pydantic
+
+Uvicorn
+
+python-dotenv
+
+-------------------------------------------------------------------------------------------
+
+Future Features
+
+Upload PDF
+
+↓
+
+Automatically create embeddings
+
+↓
+
+Update ChromaDB
+
+↓
+
+Chat immediately
+
+-------------------------------------------------------------------------------------------
+
+suggest questions
+
+Tell me about yourself.
+
+What are your skills?
+
+What internships have you completed?
+
+What projects have you worked on?
+
+What is your education?
+
+Download Resume
+
+-------------------------------------------------------------------------------------------
+
+example
+
+Answer:
+
+You have experience in Python,
+FastAPI and React.
+
+Source
+
+Resume
+Page 2
+
+-------------------------------------------------------------------------------------------
+
+deployment
+
+Frontend
+
+↓
+
+Vercel
+
+↓
+
+Backend
+
+↓
+
+Render
+
+↓
+
+Groq
+
+↓
+
+ChromaDB
+
+
+
+
+frontend folder
+
+frontend/
+
+src/
+
+    components/
+
+        ChatInput.jsx
+
+        ChatMessage.jsx
+
+        ChatWindow.jsx
+
+        Sidebar.jsx
+
+        Navbar.jsx
+
+        TypingIndicator.jsx
+
+    pages/
+
+        Home.jsx
+
+    services/
+
+        api.js
+
+    App.jsx
+
+    main.jsx
